@@ -207,8 +207,12 @@ export default function App() {
         const rep = JSON.parse(ev.data) as DailyReport;
         if (rep?.id) {
           setReports((prev) => {
-            if (prev.some((r) => r.id === rep.id)) return prev;
-            return [rep, ...prev];
+            const withoutReplaced = prev.filter(
+              (r) =>
+                r.id !== rep.id &&
+                !(rep.isLiveGenerated && r.isLiveGenerated && r.date === rep.date)
+            );
+            return [rep, ...withoutReplaced];
           });
         }
       } catch {
@@ -474,9 +478,14 @@ export default function App() {
               <ReportsView
                 reports={reports}
                 onReportGenerated={(rep) => {
-                  setReports((prev) =>
-                    prev.some((r) => r.id === rep.id) ? prev : [rep, ...prev]
-                  );
+                  setReports((prev) => {
+                    const withoutReplaced = prev.filter(
+                      (r) =>
+                        r.id !== rep.id &&
+                        !(rep.isLiveGenerated && r.isLiveGenerated && r.date === rep.date)
+                    );
+                    return [rep, ...withoutReplaced];
+                  });
                 }}
                 onJumpToSymbol={(sym) => {
                   const found = assets.find((a) => a.symbol === sym);

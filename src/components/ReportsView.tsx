@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowDownRight,
   ArrowUpRight,
   ExternalLink,
   Loader2,
   Minus,
+  RefreshCw,
 } from 'lucide-react';
 import type { DailyReport } from '../types';
 
@@ -14,6 +15,33 @@ type ReportsViewProps = {
   onJumpToSymbol: (symbol: string) => void;
 };
 
+const REPORT_STALE_MS = 30 * 60_000;
+
+function formatRelativeAge(isoDate: string, nowMs: number): string {
+  const ts = Date.parse(isoDate);
+  if (!Number.isFinite(ts)) return '';
+  const diffMin = Math.max(0, Math.floor((nowMs - ts) / 60_000));
+  if (diffMin < 1) return 'agora mesmo';
+  if (diffMin < 60) return `há ${diffMin} min`;
+  const diffHrs = Math.floor(diffMin / 60);
+  const remMin = diffMin % 60;
+  return remMin > 0 ? `há ${diffHrs}h ${remMin}m` : `há ${diffHrs}h`;
+}
+
+function formatTimeBr(isoDate: string): string {
+  const d = new Date(isoDate);
+  if (Number.isNaN(d.getTime())) return '';
+  return d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+}
+
+function isReportFresh(report: DailyReport | undefined, nowMs: number): boolean {
+  if (!report || !report.isLiveGenerated) return false;
+  const createdMs = Date.parse(report.createdAt);
+  if (!Number.isFinite(createdMs)) return false;
+  const todayIso = new Date(nowMs).toISOString().slice(0, 10);
+  return report.date === todayIso && nowMs - createdMs < REPORT_STALE_MS;
+}
+
 export function ReportsView({
   reports,
   onReportGenerated,
@@ -22,56 +50,70 @@ export function ReportsView({
   const [selectedId, setSelectedId] = useState<string>(reports[0]?.id || '');
   const [generating, setGenerating] = useState(false);
   const [error, setError] = useState('');
-  const autoRequestedRef = useRef(false);
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  const prevTopIdRef = useRef<string>(reports[0]?.id || '');
+  const lastAutoAttemptRef = useRef<number>(0);
+  const generatingRef = useRef(false);
 
   const activeReport = reports.find((r) => r.id === selectedId) || reports[0];
 
+  // Keep relative freshness label accurate every 30s
   useEffect(() => {
-    if (!selectedId && reports[0]?.id) {
-      setSelectedId(reports[0].id);
+    const timer = setInterval(() => setNowMs(Date.now()), 30_000);
+    return () => clearInterval(timer);
+  }, []);
+
+  // Automatically follow the newest report when SSE/refresh replaces today's edition
+  useEffect(() => {
+    const topId = reports[0]?.id || '';
+    if (!topId) return;
+    if (!selectedId || selectedId === prevTopIdRef.current) {
+      setSelectedId(topId);
     }
+    prevTopIdRef.current = topId;
   }, [reports, selectedId]);
 
-  // Silently ensure today's live briefing exists without manual user clicks
-  useEffect(() => {
-    if (autoRequestedRef.current) return;
-    const todayIso = new Date().toISOString().slice(0, 10);
-    const hasTodayLive = reports.some((r) => r.date === todayIso && r.isLiveGenerated);
-    if (hasTodayLive) return;
+  const requestReportRefresh = useCallback(
+    async (force: boolean) => {
+      if (generatingRef.current) return;
+      generatingRef.current = true;
+      setGenerating(true);
+      setError('');
 
-    autoRequestedRef.current = true;
-    let cancelled = false;
-    setGenerating(true);
-    setError('');
-
-    fetch('/api/intelligence/daily-report', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-    })
-      .then(async (res) => {
+      try {
+        const res = await fetch('/api/intelligence/daily-report', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ force }),
+        });
         const data = await res.json();
         if (!res.ok) throw new Error(data?.error || 'Falha ao sincronizar briefing do dia.');
-        return data as DailyReport;
-      })
-      .then((created) => {
-        if (!cancelled && created?.id) {
+        const created = data as DailyReport;
+        if (created?.id) {
           onReportGenerated(created);
           setSelectedId(created.id);
+          setNowMs(Date.now());
         }
-      })
-      .catch((err) => {
-        if (!cancelled) {
-          setError(err instanceof Error ? err.message : 'Erro ao sincronizar relatório.');
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setGenerating(false);
-      });
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Erro ao sincronizar relatório.');
+      } finally {
+        generatingRef.current = false;
+        setGenerating(false);
+      }
+    },
+    [onReportGenerated]
+  );
 
-    return () => {
-      cancelled = true;
-    };
-  }, [reports, onReportGenerated]);
+  // Automatically refresh if latest live report is missing or older than 30 minutes
+  useEffect(() => {
+    const latest = reports[0];
+    if (isReportFresh(latest, nowMs)) return;
+    if (Date.now() - lastAutoAttemptRef.current < 5 * 60_000) return;
+    lastAutoAttemptRef.current = Date.now();
+    requestReportRefresh(false);
+  }, [reports, nowMs, requestReportRefresh]);
+
+  const latestReport = reports[0];
 
   return (
     <div className="space-y-6">
@@ -79,19 +121,34 @@ export function ReportsView({
         <div>
           <h2 className="text-lg font-semibold text-zinc-100">Briefings Matinais de Liquidez</h2>
           <p className="text-xs text-zinc-400 mt-0.5">
-            Análise macroeconômica, sentimento institucional e alertas de volatilidade consolidados automaticamente.
+            Análise macroeconômica, cotações ao vivo e notícias globais atualizados automaticamente a cada 30 minutos.
           </p>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-zinc-400 font-mono shrink-0">
-          {generating ? (
-            <>
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-yellow-400" />
-              <span className="text-yellow-300">Sincronizando edição de hoje...</span>
-            </>
-          ) : (
-            <span>Atualização automática pela mesa</span>
+        <div className="flex items-center gap-3 shrink-0">
+          {latestReport && !generating && (
+            <span className="text-[11px] text-zinc-400 font-mono tabular-nums">
+              Atualizado às {formatTimeBr(latestReport.createdAt)} · {formatRelativeAge(latestReport.createdAt, nowMs)}
+            </span>
           )}
+          <button
+            type="button"
+            onClick={() => requestReportRefresh(true)}
+            disabled={generating}
+            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-xs font-medium bg-yellow-400/15 text-yellow-300 border border-yellow-400/30 hover:bg-yellow-400/25 disabled:opacity-60 transition-colors cursor-pointer"
+          >
+            {generating ? (
+              <>
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <span>Atualizando...</span>
+              </>
+            ) : (
+              <>
+                <RefreshCw className="w-3.5 h-3.5" />
+                <span>Atualizar agora</span>
+              </>
+            )}
+          </button>
         </div>
       </div>
 
@@ -120,7 +177,7 @@ export function ReportsView({
                   }`}
                 >
                   <p className="text-[11px] font-mono tabular-nums text-zinc-500">
-                    {new Date(rep.createdAt).toLocaleDateString('pt-BR')} · {rep.sentiment}
+                    {new Date(rep.createdAt).toLocaleDateString('pt-BR')} · {formatTimeBr(rep.createdAt)} · {rep.sentiment}
                   </p>
                   <p
                     className={`text-sm font-medium mt-1 leading-snug ${
@@ -130,7 +187,9 @@ export function ReportsView({
                     {rep.title}
                   </p>
                   {rep.isLiveGenerated && (
-                    <p className="text-[11px] text-emerald-400/90 mt-1">Gerado com pesquisa web ao vivo</p>
+                    <p className="text-[11px] text-emerald-400/90 mt-1">
+                      Tempo real · {formatRelativeAge(rep.createdAt, nowMs)}
+                    </p>
                   )}
                 </button>
               );
@@ -150,7 +209,8 @@ export function ReportsView({
                       day: '2-digit',
                       month: 'long',
                       year: 'numeric',
-                    })}
+                    })}{' '}
+                    às {formatTimeBr(activeReport.createdAt)}
                   </span>
                   <span>·</span>
                   <span

@@ -8,22 +8,22 @@
       "direction": "VENDA",
       "status": "ATIVO",
       "timeframe": "H4 / Swing",
-      "entryPrice": 48231,
-      "stopLoss": 49774,
-      "tp1": 46543,
-      "tp2": 44855,
+      "entryPrice": 48332,
+      "stopLoss": 49879,
+      "tp1": 46640,
+      "tp2": 44949,
       "riskReward": 2.19,
       "consensusPct": 36,
       "sourcesBuy": 11,
       "sourcesNeutral": 4,
       "sourcesSell": 5,
-      "thesis": "Leitura em tempo real (20 indicadores técnicos): 36% alinhamento venda · RSI 44.9 · ADX 28.7.",
+      "thesis": "Leitura em tempo real (20 indicadores técnicos): 36% alinhamento venda · RSI 45.1 · ADX 28.7.",
       "catalysts": [
         "Captação líquida positiva nos veículos institucionais spot",
         "Queda de saldo disponível em corretoras centralizadas",
         "Estrutura ascendente confirmada acima das médias curtas"
       ],
-      "createdAt": "2026-12-28T16:28:34.214Z",
+      "createdAt": "2026-12-28T16:42:28.937Z",
       "author": "Mesa Atlas Club",
       "origin": "MESA"
     },
@@ -35,22 +35,22 @@
       "direction": "VENDA",
       "status": "ATIVO",
       "timeframe": "D1 / Posicional",
-      "entryPrice": 3605.6,
-      "stopLoss": 3720.98,
-      "tp1": 3479.4,
-      "tp2": 3353.21,
+      "entryPrice": 3601.1,
+      "stopLoss": 3716.34,
+      "tp1": 3475.06,
+      "tp2": 3349.02,
       "riskReward": 2.19,
       "consensusPct": 27,
       "sourcesBuy": 14,
       "sourcesNeutral": 2,
       "sourcesSell": 4,
-      "thesis": "Leitura em tempo real (20 indicadores técnicos): 27% alinhamento venda · RSI 39.9 · ADX 24.6.",
+      "thesis": "Leitura em tempo real (20 indicadores técnicos): 27% alinhamento venda · RSI 39.6 · ADX 24.6.",
       "catalysts": [
         "Hedge institucional frente à volatilidade dos Treasuries",
         "Compras soberanas recorrentes em mercados emergentes",
         "Baixa rejeição vendedora na sessão de Londres"
       ],
-      "createdAt": "2026-12-28T16:28:34.214Z",
+      "createdAt": "2026-12-28T16:42:28.937Z",
       "author": "Mesa Atlas Club",
       "origin": "MESA"
     },
@@ -71,13 +71,13 @@
       "sourcesBuy": 14,
       "sourcesNeutral": 2,
       "sourcesSell": 4,
-      "thesis": "Leitura em tempo real (20 indicadores técnicos): 27% alinhamento venda · RSI 34.2 · ADX 61.5.",
+      "thesis": "Leitura em tempo real (20 indicadores técnicos): 27% alinhamento venda · RSI 33.9 · ADX 61.5.",
       "catalysts": [
         "Curva de juros EUA mantendo prêmio sobre o Bund alemão",
         "Atividade industrial europeia ainda sob pressão",
         "Fluxo vendedor recorrente na abertura de Nova York"
       ],
-      "createdAt": "2026-12-28T16:28:34.214Z",
+      "createdAt": "2026-12-28T16:42:28.937Z",
       "author": "Mesa Atlas Club",
       "origin": "MESA"
     },
@@ -89,22 +89,22 @@
       "direction": "COMPRA",
       "status": "ATIVO",
       "timeframe": "D1 / Swing",
-      "entryPrice": 139.9,
-      "stopLoss": 135.42,
-      "tp1": 144.8,
+      "entryPrice": 140.54,
+      "stopLoss": 136.05,
+      "tp1": 145.46,
       "tp2": 225.3,
-      "riskReward": 19.06,
+      "riskReward": 18.88,
       "consensusPct": 70,
       "sourcesBuy": 56,
       "sourcesNeutral": 14,
       "sourcesSell": 2,
-      "thesis": "Leitura em tempo real (72 analistas Wall St.): 70% alinhamento compra · RSI 46.2 · ADX 31.6 · Alvo médio analistas 225.3.",
+      "thesis": "Leitura em tempo real (72 analistas Wall St.): 70% alinhamento compra · RSI 46.1 · ADX 31.6 · Alvo médio analistas 225.3.",
       "catalysts": [
         "Capex acelerado de hyperscalers em infraestrutura de IA",
         "Margens brutas líderes do setor de semicondutores",
         "Volume institucional superior à média em dias de alta"
       ],
-      "createdAt": "2026-12-28T16:28:34.214Z",
+      "createdAt": "2026-12-28T16:42:28.937Z",
       "author": "Mesa Atlas Club",
       "origin": "MESA"
     },
@@ -125,88 +125,88 @@
       "sourcesBuy": 14,
       "sourcesNeutral": 1,
       "sourcesSell": 5,
-      "thesis": "Leitura em tempo real (20 indicadores técnicos): 74% alinhamento compra · RSI 69.2 · ADX 24.7.",
+      "thesis": "Leitura em tempo real (20 indicadores técnicos): 74% alinhamento compra · RSI 69.3 · ADX 24.7.",
       "catalysts": [
         "Prêmio dos Treasuries americanos frente aos títulos japoneses",
         "Fluxo de demanda global por dólar na sessão Tóquio/NY",
         "Estrutura compradora preservada em tempos gráficos maiores"
       ],
-      "createdAt": "2026-12-28T16:28:34.214Z",
+      "createdAt": "2026-12-28T16:42:28.937Z",
       "author": "Mesa Atlas Club",
       "origin": "MESA"
     }
   ],
   "reports": [
     {
-      "id": "rep-1798472637351",
+      "id": "rep-1798476283213",
       "date": "2026-12-28",
-      "title": "Atlas Club Intelligence - Relatório de Liquidez Institucional (28/12/2026)",
+      "title": "Briefing em Tempo Real de Liquidez Institucional - 28/12/2026",
       "sentiment": "Risk-Off",
-      "executiveSummary": "Os mercados globais iniciam a última semana de 2026 sob forte pressão vendedora. Fatores geopolíticos críticos, como o ataque recente dos EUA a Cuba, somados a novas restrições ao setor de semicondutores e ao impacto de um hack de US$ 86 milhões na Coinbase reportado no Natal, deterioraram o apetite ao risco em Wall Street e nos ativos digitais.",
-      "liquidityAnalysis": "A liquidez global apresenta forte contração com fuga para ativos de segurança. No mercado de criptoativos, o Bitcoin cede para a faixa dos 48.658 USD (-2.36%), acumulando mais de 400 dias em mercado de baixa, enquanto altcoins importantes como XRP e LINK registram perdas superiores a 4% e 4.8% respectivamente. O fluxo de saída institucional reflete a aversão ao risco de fim de ano potencializada por choques geopolíticos.",
+      "executiveSummary": "Os mercados globais operam sob forte aversão ao risco impulsionada por tensões geopolíticas severas, destacando-se a ordem de ataques a Cuba e novas restrições de chips impostas à China. No setor cripto, o Bitcoin rompeu o suporte de US$ 50 mil, cotado a US$ 48.374, agravado por preocupações macroeconômicas e notícias de segurança. Wall Street recua, enquanto ativos de proteção e o USD/JPY mantêm fluxo comprador.",
+      "liquidityAnalysis": "A liquidez global migra rapidamente para ativos defensivos diante do choque geopolítico no Caribe e do endurecimento comercial com a Ásia. O Fear & Greed de cripto derreteu para 13/100 (Medo Extremo), refletindo liquidações em massa. O WTI despenca 5.71% para US$ 79.52, enquanto o ouro (XAU/USD) se mantém resiliente em US$ 3.600.50.",
       "institutionalFlows": [
-        "Fuga massiva de capital de risco em direção ao dólar e treasuries devido ao clima geopolítico tenso.",
-        "Desalavancagem institucional acentuada no mercado cripto após o incidente de segurança na Coinbase e o prolongamento do bear market.",
-        "Rebalanceamento de portfólios de fim de ano com foco na preservação de capital e redução de exposição a ativos especulativos."
+        "Fuga massiva de risco em criptoativos com BTC testando US$ 48.374 e ETH caindo para US$ 1.539.16.",
+        "Fluxo comprador consistente em USD/JPY cotado a 161.92 com 74% de consenso de alta.",
+        "Movimento de realização de lucros e recuo em índices acionários de tecnologia, embora S&P 500 ainda sustente 7.398.03 PTS."
       ],
       "volatilityAlerts": [
         {
-          "time": "09:30",
-          "event": "Abertura de Wall Street com quedas generalizadas devido a tensões em Cuba",
-          "region": "EUA",
+          "time": "16:34",
+          "event": "Pressão sobre ações de tecnologia e escalada geopolítica envolvendo Cuba",
+          "region": "EUA / Internacio",
           "impact": "Alto"
         },
         {
-          "time": "14:00",
-          "event": "Digestão institucional das perdas de custódia e repercussões do hack da Coinbase",
+          "time": "15:37",
+          "event": "Queda do Bitcoin abaixo de US$ 50 mil em meio a ambiente de Medo Extremo",
           "region": "Global",
-          "impact": "Médio"
+          "impact": "Alto"
         }
       ],
       "topIdeas": [
         {
+          "symbol": "USD/JPY",
+          "bias": "COMPRA",
+          "note": "Forte demanda institucional por dólar frente ao iene, apoiada por 74% de consenso de compra a 161.92."
+        },
+        {
           "symbol": "BTC/USD",
           "bias": "VENDA",
-          "note": "Pressão vendedora persistente com o Bitcoin testando suportes inferiores na faixa de 48.658 USD em meio a sentimento generalizado de risk-off."
+          "note": "Perda do patamar crítico de US$ 50 mil com o ativo cotado a US$ 48.374 sob sentimento de Medo Extremo."
         },
         {
-          "symbol": "ETH/USD",
+          "symbol": "WTI/USD",
           "bias": "VENDA",
-          "note": "Movimento de queda alinhado ao restante do mercado cripto, cotado a 1.540.45 USD, refletindo forte contração de liquidez."
-        },
-        {
-          "symbol": "EUR/USD",
-          "bias": "NEUTRO",
-          "note": "Moeda europeia pressionada pela força relativa do dólar frente aos riscos geopolíticos globais."
+          "note": "Petróleo sofre forte desvalorização de 5.71% cotado a US$ 79.52 refletindo volatilidade macroeconômica."
         }
       ],
       "sources": [
         {
-          "title": "Europa sobe enquanto futuros de Wall Street recuam — XTB.com",
-          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxORzNNNkgwYm9KRkV3TFBsYm5PcTREaVZwYTE0eGVWaGg1alFUeDlyc2pwYlV5MElYUXpXa2NVUXVTYURiODc1ODQ3MDRJUU1rWUlIV1BmV0JmcDF4V2NQMTM3d2U2WDFWeTZuNnF1YzdkenpheFFYR1dZTElnelJLaFlxemxnZldRZ2owdi1WUkY0VjVkUE5hVXJRam4tOFRQQUFvUlV0bERSZ3ZfX1hmajQxUlp2azAtUkhrcWpHUDJobk5kU2FSZTc1eWc2UQ?oc=5"
+          "title": "Wall Street recua sob pressão de chips e ofensiva americana contra Cuba — Times Brasil | CNBC",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRHRUMnRXenNpOUtaSUNGQVVuVUVDN2ZicHJtQ1VfNGRrU0R1cWsxWHJObXU3SzR0YkdDRi1sMDFOeG5LbG9Tb3o4bVc0MTI4Z3V3RlF0Zkc4VWdpSWc1WFBOaHJIbDVtUkt1RWlVdE9WSFBkUVNlOGRxMW9tTzVTaFI3LW5CVDNCRE5xN1FrcUczU1dsemp6cEtqN251Tjg?oc=5"
+        },
+        {
+          "title": "Tensão internacional: Trump ordena bombardeio a Cuba e impõe exigências políticas — Plantão Brasil",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNMTFIWDF0YW13anBlRGU3UWVZUXdteDBZVFZLUUpQUzBpUzl2anQyU08teTZkWFJrYWlrYkY4djhiMk9SVFRBdTRON2ZHQ2J5eG5HRl91a1VyeDdGXzRYTXdQM3VQbVUxNkE1Z19TcEl6dFZ4bFRCOGtITURxVUV2dlBZTkxPXzlvdDFTeFN4ZlBiS1hTNjNFd1diajd4UUN3TjQxUl9EMlJLN2ZWRVZoc09aNDRnUFp4Y05ocTI4Y0J1NVQ5?oc=5"
+        },
+        {
+          "title": "Wall Street Recua com Preocupações sobre Projeto de Lei da China e Ataques a Cuba — Forbes Brasil",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQMllZWXFEZC10VVRwQWdvOGFCRHpBeWhEMEhFSllad1hEdGNsSXJHdVNHWExtSnJyMHlIOE1LekVLNmM3U0hxMHlSWVlVeDN6ZG1mM3RlTGJKYk5rdHYzUTVGR09aS2UtdGk1TzdleXhNRUFZclVuRDBOWDljRGdyZmRiNHhseW1mMGVEcDNmcjJkYXFDNFVfQkNyT2R6UVFwc1JyU0JGeG1ja0Y1a1M5Y1Q2SXd5RVBLeGRKN2lkODhOaGM?oc=5"
+        },
+        {
+          "title": "Wall Street recua com restrições de chips para a China e crise entre EUA e Cuba — Money Times",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQR1FnbUt0MlBoRnpuSnJ3WVREaFk4WmVBTXBxaUdLMF9VS1BKVE5CNzhyYTBiQWszMkJlaHRITUUzY1JEcXR5Wm12M0VyWFpnSUVjbjdPYmRLaTh6RTZkNWxLOEhfSVY4bDkwZ1gxZU1iVGEzMDlnVEEzNHh2SkhnUzA3blpIVnRCdHpIR1RZX2VtNGdGeTBIRUs3c3d0cE1Ld3JaaGtQVUF6OUtlYjRfVFVmdGh2Zw?oc=5"
+        },
+        {
+          "title": "Bitcoin perde os US$ 50 mil com ataque dos EUA a Cuba — Livecoins",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPNXZYZkU0MlduU1B5dG52VWd5SzMtNzl6dk1DY2p5ZFYtclNHVmtlQ0dPMUdFaE9wbzRlOU1EWk52c08zcTVoOVhxNG9KN3JBQWpZTGxURkxBRjk0SzJ1TkFHV3JWZExJLW51Z1c2SDQxQThkZTFlUVB5eXdkYVkzNEFZRljSAYoBQVVfeXFMTlM2QzlkQlREem16RVZIcUZlTUgyRFdQREM0RFVFdDZrQUhEdVFGN1VGdlk4RTc0RWVULVJnYWowOXRWQ1doNGZMYkptckNFSUVBODJTekNaaGxlYW5td2h1ZVB3bmVpTlByUXEtYWxEMmhWRHBrQngwWU5XbmVvQk5uSnpZLTE0Yjdn?oc=5"
         },
         {
           "title": "Coinbase confirma hack no dia de Natal com perda estimada em US$ 86 milhões — BPMoney",
           "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSFpEeDZNcHZaRUNNdmRKUU1PU1BSYjJvYmVLajFQTFZ1T2J0R0dZd0tyckNFZE5ycUpFS2Y3R2JCLUlUT21ZSkVzRTk2YWxIcmFPRi14WHp1b2k2eXY4SzNQdXpndEpOVW1YTFhQMkdjR3VCdUZNb2Q1Q0c5aUVpdUFpTGo?oc=5"
-        },
-        {
-          "title": "Bitcoin bate recorde com 425 dias em mercado de baixa — Webitcoin",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPelF6aEpueVE5Rlp5aXh3N19RRnN5ZW5TMFJ5Ym4wRUJIcGZFZEswTVhoTVk5UVBYaHhQUzhoc2VLMXdWMUVzR0FnUWt4SThjVEpfR1l0NjE5eEthNEQyclJlVWFQNHhFdVJzazRmak9icVRreGZqX2JhVXJmSkVXZjBBX19Edw?oc=5"
-        },
-        {
-          "title": "Wall Street inicia a última semana de 2026 em desvantagem — TradingView",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE10bHhhR2JVeDZ4YXlBRk9nUXNISkpiY0RxUHo1Zm4tUHJOcHdoUno5dnhES2wyd3JtMlZFWHFremNpQ2Y4Uno3ZnB5djJ0NFZfMWVCczFJdGVsRjg3RlBobjdqVkZESUhreVFvYnQ5VlV4NENLRDZN?oc=5"
-        },
-        {
-          "title": "Qual tem sido o impacto nos mercados financeiros do ataque dos EUA a Cuba? — Funchal Notícias",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRWVQN0lNQnJSVnlWenhWS0xvWnNYOWFWVmR5RF8yTWZFUFFyYk5rSkxYRzJneDhKNU5ZOU93LWpBb0E3b3pENFR1Q0UxUk51cVU2dExMTUJuZXJjMTVtTWw2dmIyZ05VcDNWMjB2SF9LV1RrUlZoLXpzRDg3Z19VUnZyNmpFMkpmeXQzOUpORGRHN2VqdTA2YlV1RXpfVE5lMXRjYWFOODZwYkxLMWlKVENUdw?oc=5"
-        },
-        {
-          "title": "Wall Street cai com ataque a Cuba e restrições aos chips — XTB.com",
-          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOS2hvQWI3NHdQZ0ozQUwxNFdFRHlJdGxBWk1UNFdhUEhxcDhOOFppRlA4M2JPMWFLRlFFOF8wdWZ0Tm9XWUx4LXhyaE1aLW9nSF94U25RMmIyNml6bHFITFIxdnJzYnh5THZjWTJjRU9qdnF4VWhYWnpTREpLM2FNT01KTXBUQ0JIWGVkbDdiU1dTVmItMlpRR0lOWXplcWpPSlNQUlZlOUdGSTRxRFFkalpJNlJ5ekJzZmpVeGszUmZmWGNTQnkyeHdnbFo3QmRrWTdqR0F0OW4wTWdVWG5ncklSY0wtZUFFQ1c3TlFlVQ?oc=5"
         }
       ],
-      "createdAt": "2026-12-28T15:43:57.352Z",
+      "createdAt": "2026-12-28T16:44:30.981Z",
       "isLiveGenerated": true
     },
     {

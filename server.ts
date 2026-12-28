@@ -2383,6 +2383,50 @@ Regras:
   }
 });
 
+const DAILY_REPORT_MAX_AGE_MS = 30 * 60_000;
+
+function isReportFresh(report: DailyReport | undefined, maxAgeMs = DAILY_REPORT_MAX_AGE_MS): boolean {
+  if (!report || !report.isLiveGenerated) return false;
+  const createdMs = Date.parse(report.createdAt);
+  if (!Number.isFinite(createdMs)) return false;
+  const todayIso = new Date().toISOString().slice(0, 10);
+  return report.date === todayIso && Date.now() - createdMs < maxAgeMs;
+}
+
+function selectDailyReportSnapshotAssets(assets: MarketAsset[]): MarketAsset[] {
+  const prioritySymbols = [
+    'BTC/USD',
+    'ETH/USD',
+    'SOL/USD',
+    'XAU/USD',
+    'WTI/USD',
+    'EUR/USD',
+    'USD/JPY',
+    'GBP/USD',
+    'S&P 500',
+    'NASDAQ',
+    'NVDA',
+    'MSFT',
+    'AAPL',
+    'SPY',
+  ];
+  const bySymbol = new Map(assets.map((a) => [a.symbol.toUpperCase(), a]));
+  const picked: MarketAsset[] = [];
+  for (const sym of prioritySymbols) {
+    const found = bySymbol.get(sym.toUpperCase());
+    if (found) picked.push(found);
+  }
+  if (picked.length < 10) {
+    for (const asset of assets) {
+      if (!picked.some((p) => p.symbol === asset.symbol)) {
+        picked.push(asset);
+        if (picked.length >= 14) break;
+      }
+    }
+  }
+  return picked;
+}
+
 async function generateDailyReportInternal(): Promise<DailyReport> {
   if (!ai) {
     throw Object.assign(
@@ -2397,8 +2441,8 @@ async function generateDailyReportInternal(): Promise<DailyReport> {
   }
 
   const runner = (async (): Promise<DailyReport> => {
-    const [{ assets }, macroNews, cryptoNews] = await Promise.all([
-      refreshMarketQuotes(false),
+    const [{ assets, fearGreed }, macroNews, cryptoNews] = await Promise.all([
+      refreshMarketQuotes(false, true),
       fetchLiveFinancialNews(
         '(Wall Street OR Nasdaq OR "S&P 500" OR "Federal Reserve" OR ouro OR euro)',
         4
@@ -2411,26 +2455,44 @@ async function generateDailyReportInternal(): Promise<DailyReport> {
       .filter((item, idx, arr) => arr.findIndex((x) => x.url === item.url) === idx)
       .slice(0, 6);
 
-    const snapshot = assets
-      .slice(0, 12)
-      .map((a) => `${a.symbol}: ${a.price} ${a.currency} (${a.change24hPct >= 0 ? '+' : ''}${a.change24hPct}%)`)
+    const snapshotAssets = selectDailyReportSnapshotAssets(assets);
+    const snapshot = snapshotAssets
+      .map(
+        (a) =>
+          `${a.symbol}: ${a.price} ${a.currency} (${a.change24hPct >= 0 ? '+' : ''}${a.change24hPct}%, consenso ${a.consensusScore}% ${a.consensusBias})`
+      )
       .join(' | ');
     const newsDigest =
       combinedNews.length > 0
-        ? combinedNews.map((n, i) => `${i + 1}. "${n.title}" (${n.source})`).join('\n')
+        ? combinedNews
+            .map(
+              (n, i) =>
+                `${i + 1}. "${n.title}" (${n.source}, ${new Date(n.publishedAt).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })})`
+            )
+            .join('\n')
         : 'Baseie-se nos preços ao vivo e no consenso institucional do painel.';
-    const today = new Date().toLocaleDateString('pt-BR');
+    const now = new Date();
+    const today = now.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+    const timeBr = now.toLocaleTimeString('pt-BR', {
+      timeZone: 'America/Sao_Paulo',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+    const fearGreedLine = fearGreed
+      ? `Índice Fear & Greed Cripto: ${fearGreed.value}/100 (${fearGreed.classificationPt})`
+      : '';
 
     const prompt = `Você é o estrategista-chefe do Atlas Club Intelligence.
-Gere o Relatório Diário de Liquidez Institucional de hoje (${today}) em português do Brasil com base nos preços ao vivo e manchetes reais coletadas agora.
+Gere o Briefing em Tempo Real de Liquidez Institucional atualizado agora (${today} às ${timeBr}, horário de Brasília) em português do Brasil com base nos preços ao vivo e manchetes reais coletadas neste momento.
 
 Cotações ao vivo do painel:
 ${snapshot}
+${fearGreedLine}
 
 Manchetes reais de mercado:
 ${newsDigest}
 
-Siga rigorosamente o schema JSON solicitado. Use tom institucional, direto e realista (sem prometer lucro garantido).`;
+Siga rigorosamente o schema JSON solicitado. Use tom institucional, direto e realista (sem prometer lucro garantido). Sempre cite preços exatos das cotações ao vivo acima.`;
 
     const interaction = await ai.interactions.create({
       model: PRIMARY_AI_MODEL,
@@ -2505,9 +2567,10 @@ Siga rigorosamente o schema JSON solicitado. Use tom institucional, direto e rea
         ? parsed.sentiment
         : 'Misto / Cauteloso';
 
+    const todayIso = now.toISOString().slice(0, 10);
     const report: DailyReport = {
       id: `rep-${Date.now()}`,
-      date: new Date().toISOString().slice(0, 10),
+      date: todayIso,
       title: String(parsed.title || `Briefing Institucional de Liquidez — ${today}`).slice(0, 140),
       sentiment: sentimentVal,
       executiveSummary: String(parsed.executiveSummary).slice(0, 900),
@@ -2535,11 +2598,16 @@ Siga rigorosamente o schema JSON solicitado. Use tom institucional, direto e rea
             .slice(0, 4)
         : [],
       sources,
-      createdAt: new Date().toISOString(),
+      createdAt: now.toISOString(),
       isLiveGenerated: true,
     };
 
-    store.reports = [report, ...store.reports].slice(0, 25);
+    // Replace today's previous live edition so the archive stays clean (one live edition per day)
+    // while issuing a fresh id so SSE listeners always update in place.
+    const olderReports = store.reports.filter(
+      (r) => !(r.date === todayIso && r.isLiveGenerated)
+    );
+    store.reports = [report, ...olderReports].slice(0, 25);
     saveStore();
     broadcastSse('report', report);
     return report;
@@ -2560,10 +2628,9 @@ Siga rigorosamente o schema JSON solicitado. Use tom institucional, direto e rea
 
 async function ensureDailyReportCurrent(): Promise<void> {
   if (!ai) return;
-  const todayIso = new Date().toISOString().slice(0, 10);
   const latest = store.reports[0];
-  if (latest?.date === todayIso && latest.isLiveGenerated) return;
-  if (lastReportFailureAt > 0 && Date.now() - lastReportFailureAt < 15 * 60_000) return;
+  if (isReportFresh(latest)) return;
+  if (lastReportFailureAt > 0 && Date.now() - lastReportFailureAt < 5 * 60_000) return;
   try {
     await generateDailyReportInternal();
   } catch (err) {
@@ -2572,10 +2639,12 @@ async function ensureDailyReportCurrent(): Promise<void> {
   }
 }
 
-app.post('/api/intelligence/daily-report', async (_req, res) => {
-  const todayIso = new Date().toISOString().slice(0, 10);
+app.post('/api/intelligence/daily-report', async (req, res) => {
+  const force = Boolean(req.body?.force || req.query.force === '1');
   const latest = store.reports[0];
-  if (latest?.date === todayIso && latest.isLiveGenerated) {
+  // Guard against accidental spam: even forced refreshes respect a 60s cooldown
+  const minCooldownMs = force ? 60_000 : DAILY_REPORT_MAX_AGE_MS;
+  if (isReportFresh(latest, minCooldownMs)) {
     res.status(200).json(latest);
     return;
   }
@@ -2715,10 +2784,10 @@ async function startServer() {
       }
     }, 12_000);
 
-    // Periodic automatic daily briefing freshness check (every 30 minutes)
+    // Periodic automatic daily briefing freshness check (every 5 minutes; regenerates after 30 min TTL)
     setInterval(() => {
       ensureDailyReportCurrent().catch(() => {});
-    }, 30 * 60_000);
+    }, 5 * 60_000);
   });
 }
 
