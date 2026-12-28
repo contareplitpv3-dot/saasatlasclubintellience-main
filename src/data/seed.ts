@@ -7,7 +7,7 @@ import type {
   SupportTicket,
   TradeSignal,
   WorkspaceSettings,
-} from '../types';
+} from '../types.ts';
 
 export const PARTNER_BROKERS: PartnerBroker[] = [
   {

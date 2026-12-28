@@ -10,7 +10,7 @@ import {
   INITIAL_REPORTS,
   INITIAL_SIGNALS,
   INITIAL_TICKETS,
-} from './src/data/seed';
+} from './src/data/seed.ts';
 import type {
   AssetAIAnalysis,
   AssetDetailResponse,
@@ -30,7 +30,7 @@ import type {
   TicketStatus,
   TradeSignal,
   WorkspaceSettings,
-} from './src/types';
+} from './src/types.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
