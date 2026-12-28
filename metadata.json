@@ -1,0 +1,6 @@
+{
+  "name": "Atlas Club Intelligence",
+  "description": "Plataforma de inteligência de grau institucional com Raio-X Global, consenso de mais de 130 fontes, sinais filtrados, rastreador de oportunidades, relatórios diários, calculadora de trava de risco e concierge dedicado.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,345 @@
+{
+  "signals": [
+    {
+      "id": "sig-btc-01",
+      "symbol": "BTC/USD",
+      "displayName": "Bitcoin",
+      "assetClass": "Criptomoedas",
+      "direction": "VENDA",
+      "status": "ATIVO",
+      "timeframe": "H4 / Swing",
+      "entryPrice": 48658,
+      "stopLoss": 50215,
+      "tp1": 46955,
+      "tp2": 45252,
+      "riskReward": 2.19,
+      "consensusPct": 36,
+      "sourcesBuy": 11,
+      "sourcesNeutral": 4,
+      "sourcesSell": 5,
+      "thesis": "Leitura em tempo real (20 indicadores técnicos): 36% alinhamento venda · RSI 46 · ADX 28.7.",
+      "catalysts": [
+        "Captação líquida positiva nos veículos institucionais spot",
+        "Queda de saldo disponível em corretoras centralizadas",
+        "Estrutura ascendente confirmada acima das médias curtas"
+      ],
+      "createdAt": "2026-12-28T15:43:48.845Z",
+      "author": "Mesa Atlas Club",
+      "origin": "MESA"
+    },
+    {
+      "id": "sig-xau-01",
+      "symbol": "XAU/USD",
+      "displayName": "Ouro Spot",
+      "assetClass": "Ouro & Commodities",
+      "direction": "VENDA",
+      "status": "ATIVO",
+      "timeframe": "D1 / Posicional",
+      "entryPrice": 3607.5,
+      "stopLoss": 3722.94,
+      "tp1": 3481.24,
+      "tp2": 3354.98,
+      "riskReward": 2.19,
+      "consensusPct": 26,
+      "sourcesBuy": 14,
+      "sourcesNeutral": 3,
+      "sourcesSell": 3,
+      "thesis": "Leitura em tempo real (20 indicadores técnicos): 26% alinhamento venda · RSI 40.4 · ADX 24.6.",
+      "catalysts": [
+        "Hedge institucional frente à volatilidade dos Treasuries",
+        "Compras soberanas recorrentes em mercados emergentes",
+        "Baixa rejeição vendedora na sessão de Londres"
+      ],
+      "createdAt": "2026-12-28T15:43:48.845Z",
+      "author": "Mesa Atlas Club",
+      "origin": "MESA"
+    },
+    {
+      "id": "sig-eur-01",
+      "symbol": "EUR/USD",
+      "displayName": "Euro / Dólar",
+      "assetClass": "Forex & Moedas",
+      "direction": "VENDA",
+      "status": "ATIVO",
+      "timeframe": "H4 / Day Trade",
+      "entryPrice": 1.0698,
+      "stopLoss": 1.104,
+      "tp1": 1.0324,
+      "tp2": 0.9949,
+      "riskReward": 2.19,
+      "consensusPct": 27,
+      "sourcesBuy": 14,
+      "sourcesNeutral": 2,
+      "sourcesSell": 4,
+      "thesis": "Leitura em tempo real (20 indicadores técnicos): 27% alinhamento venda · RSI 34.1 · ADX 61.5.",
+      "catalysts": [
+        "Curva de juros EUA mantendo prêmio sobre o Bund alemão",
+        "Atividade industrial europeia ainda sob pressão",
+        "Fluxo vendedor recorrente na abertura de Nova York"
+      ],
+      "createdAt": "2026-12-28T15:43:48.845Z",
+      "author": "Mesa Atlas Club",
+      "origin": "MESA"
+    },
+    {
+      "id": "sig-nvda-01",
+      "symbol": "NVDA",
+      "displayName": "NVIDIA Corp.",
+      "assetClass": "Ações EUA",
+      "direction": "COMPRA",
+      "status": "ATIVO",
+      "timeframe": "D1 / Swing",
+      "entryPrice": 139.66,
+      "stopLoss": 135.19,
+      "tp1": 144.55,
+      "tp2": 225.3,
+      "riskReward": 19.16,
+      "consensusPct": 70,
+      "sourcesBuy": 56,
+      "sourcesNeutral": 14,
+      "sourcesSell": 2,
+      "thesis": "Leitura em tempo real (72 analistas Wall St.): 70% alinhamento compra · RSI 46.1 · ADX 31.6 · Alvo médio analistas 225.3.",
+      "catalysts": [
+        "Capex acelerado de hyperscalers em infraestrutura de IA",
+        "Margens brutas líderes do setor de semicondutores",
+        "Volume institucional superior à média em dias de alta"
+      ],
+      "createdAt": "2026-12-28T15:43:48.845Z",
+      "author": "Mesa Atlas Club",
+      "origin": "MESA"
+    },
+    {
+      "id": "sig-usdjpy-01",
+      "symbol": "USD/JPY",
+      "displayName": "Dólar / Iene",
+      "assetClass": "Forex & Moedas",
+      "direction": "COMPRA",
+      "status": "AGUARDANDO",
+      "timeframe": "H4 / Carry Trade",
+      "entryPrice": 161.92,
+      "stopLoss": 156.74,
+      "tp1": 167.59,
+      "tp2": 173.25,
+      "riskReward": 2.19,
+      "consensusPct": 74,
+      "sourcesBuy": 14,
+      "sourcesNeutral": 1,
+      "sourcesSell": 5,
+      "thesis": "Leitura em tempo real (20 indicadores técnicos): 74% alinhamento compra · RSI 69.2 · ADX 24.7.",
+      "catalysts": [
+        "Prêmio dos Treasuries americanos frente aos títulos japoneses",
+        "Fluxo de demanda global por dólar na sessão Tóquio/NY",
+        "Estrutura compradora preservada em tempos gráficos maiores"
+      ],
+      "createdAt": "2026-12-28T15:43:48.845Z",
+      "author": "Mesa Atlas Club",
+      "origin": "MESA"
+    }
+  ],
+  "reports": [
+    {
+      "id": "rep-1798472637351",
+      "date": "2026-12-28",
+      "title": "Atlas Club Intelligence - Relatório de Liquidez Institucional (28/12/2026)",
+      "sentiment": "Risk-Off",
+      "executiveSummary": "Os mercados globais iniciam a última semana de 2026 sob forte pressão vendedora. Fatores geopolíticos críticos, como o ataque recente dos EUA a Cuba, somados a novas restrições ao setor de semicondutores e ao impacto de um hack de US$ 86 milhões na Coinbase reportado no Natal, deterioraram o apetite ao risco em Wall Street e nos ativos digitais.",
+      "liquidityAnalysis": "A liquidez global apresenta forte contração com fuga para ativos de segurança. No mercado de criptoativos, o Bitcoin cede para a faixa dos 48.658 USD (-2.36%), acumulando mais de 400 dias em mercado de baixa, enquanto altcoins importantes como XRP e LINK registram perdas superiores a 4% e 4.8% respectivamente. O fluxo de saída institucional reflete a aversão ao risco de fim de ano potencializada por choques geopolíticos.",
+      "institutionalFlows": [
+        "Fuga massiva de capital de risco em direção ao dólar e treasuries devido ao clima geopolítico tenso.",
+        "Desalavancagem institucional acentuada no mercado cripto após o incidente de segurança na Coinbase e o prolongamento do bear market.",
+        "Rebalanceamento de portfólios de fim de ano com foco na preservação de capital e redução de exposição a ativos especulativos."
+      ],
+      "volatilityAlerts": [
+        {
+          "time": "09:30",
+          "event": "Abertura de Wall Street com quedas generalizadas devido a tensões em Cuba",
+          "region": "EUA",
+          "impact": "Alto"
+        },
+        {
+          "time": "14:00",
+          "event": "Digestão institucional das perdas de custódia e repercussões do hack da Coinbase",
+          "region": "Global",
+          "impact": "Médio"
+        }
+      ],
+      "topIdeas": [
+        {
+          "symbol": "BTC/USD",
+          "bias": "VENDA",
+          "note": "Pressão vendedora persistente com o Bitcoin testando suportes inferiores na faixa de 48.658 USD em meio a sentimento generalizado de risk-off."
+        },
+        {
+          "symbol": "ETH/USD",
+          "bias": "VENDA",
+          "note": "Movimento de queda alinhado ao restante do mercado cripto, cotado a 1.540.45 USD, refletindo forte contração de liquidez."
+        },
+        {
+          "symbol": "EUR/USD",
+          "bias": "NEUTRO",
+          "note": "Moeda europeia pressionada pela força relativa do dólar frente aos riscos geopolíticos globais."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Europa sobe enquanto futuros de Wall Street recuam — XTB.com",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxORzNNNkgwYm9KRkV3TFBsYm5PcTREaVZwYTE0eGVWaGg1alFUeDlyc2pwYlV5MElYUXpXa2NVUXVTYURiODc1ODQ3MDRJUU1rWUlIV1BmV0JmcDF4V2NQMTM3d2U2WDFWeTZuNnF1YzdkenpheFFYR1dZTElnelJLaFlxemxnZldRZ2owdi1WUkY0VjVkUE5hVXJRam4tOFRQQUFvUlV0bERSZ3ZfX1hmajQxUlp2azAtUkhrcWpHUDJobk5kU2FSZTc1eWc2UQ?oc=5"
+        },
+        {
+          "title": "Coinbase confirma hack no dia de Natal com perda estimada em US$ 86 milhões — BPMoney",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSFpEeDZNcHZaRUNNdmRKUU1PU1BSYjJvYmVLajFQTFZ1T2J0R0dZd0tyckNFZE5ycUpFS2Y3R2JCLUlUT21ZSkVzRTk2YWxIcmFPRi14WHp1b2k2eXY4SzNQdXpndEpOVW1YTFhQMkdjR3VCdUZNb2Q1Q0c5aUVpdUFpTGo?oc=5"
+        },
+        {
+          "title": "Bitcoin bate recorde com 425 dias em mercado de baixa — Webitcoin",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPelF6aEpueVE5Rlp5aXh3N19RRnN5ZW5TMFJ5Ym4wRUJIcGZFZEswTVhoTVk5UVBYaHhQUzhoc2VLMXdWMUVzR0FnUWt4SThjVEpfR1l0NjE5eEthNEQyclJlVWFQNHhFdVJzazRmak9icVRreGZqX2JhVXJmSkVXZjBBX19Edw?oc=5"
+        },
+        {
+          "title": "Wall Street inicia a última semana de 2026 em desvantagem — TradingView",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE10bHhhR2JVeDZ4YXlBRk9nUXNISkpiY0RxUHo1Zm4tUHJOcHdoUno5dnhES2wyd3JtMlZFWHFremNpQ2Y4Uno3ZnB5djJ0NFZfMWVCczFJdGVsRjg3RlBobjdqVkZESUhreVFvYnQ5VlV4NENLRDZN?oc=5"
+        },
+        {
+          "title": "Qual tem sido o impacto nos mercados financeiros do ataque dos EUA a Cuba? — Funchal Notícias",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQRWVQN0lNQnJSVnlWenhWS0xvWnNYOWFWVmR5RF8yTWZFUFFyYk5rSkxYRzJneDhKNU5ZOU93LWpBb0E3b3pENFR1Q0UxUk51cVU2dExMTUJuZXJjMTVtTWw2dmIyZ05VcDNWMjB2SF9LV1RrUlZoLXpzRDg3Z19VUnZyNmpFMkpmeXQzOUpORGRHN2VqdTA2YlV1RXpfVE5lMXRjYWFOODZwYkxLMWlKVENUdw?oc=5"
+        },
+        {
+          "title": "Wall Street cai com ataque a Cuba e restrições aos chips — XTB.com",
+          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOS2hvQWI3NHdQZ0ozQUwxNFdFRHlJdGxBWk1UNFdhUEhxcDhOOFppRlA4M2JPMWFLRlFFOF8wdWZ0Tm9XWUx4LXhyaE1aLW9nSF94U25RMmIyNml6bHFITFIxdnJzYnh5THZjWTJjRU9qdnF4VWhYWnpTREpLM2FNT01KTXBUQ0JIWGVkbDdiU1dTVmItMlpRR0lOWXplcWpPSlNQUlZlOUdGSTRxRFFkalpJNlJ5ekJzZmpVeGszUmZmWGNTQnkyeHdnbFo3QmRrWTdqR0F0OW4wTWdVWG5ncklSY0wtZUFFQ1c3TlFlVQ?oc=5"
+        }
+      ],
+      "createdAt": "2026-12-28T15:43:57.352Z",
+      "isLiveGenerated": true
+    },
+    {
+      "id": "rep-1797880975454",
+      "date": "2026-12-21",
+      "title": "Relatório Diário de Liquidez Institucional - 21/12/2026",
+      "sentiment": "Risk-Off",
+      "executiveSummary": "O mercado apresenta um cenário divergente com forte pressão vendedora no setor de criptoativos, onde o Bitcoin recua para a faixa de 44.800 USD acompanhado por perdas generalizadas em altcoins como ETH e SOL. Em contrapartida, os índices de ações norte-americanos registram forte alta liderados por gigantes de tecnologia como NVDA e MSFT, elevando o S&P 500 para patamares recordes. No câmbio e commodities, o dólar mantém leve firmeza frente ao real e moedas europeias, enquanto o ouro opera estável na região de 3.638 USD.",
+      "liquidityAnalysis": "A liquidez global demonstra clara rotação de ativos de risco alternativos (criptomoedas) em direção a ações de tecnologia de alta capitalização nos EUA. O fluxo institucional no mercado cripto indica desmonte de posições e preparação para perdas adicionais, enquanto o ouro atua como ativo de proteção tática diante das incpectivas de juros e fortalecimento do dólar.",
+      "institutionalFlows": [
+        "Saída líquida de capital institucional de ETFs de criptomoedas com foco em mitigação de perdas no curto prazo",
+        "Concentração de fluxo comprador em equities de tecnologia de grande capitalização nos Estados Unidos (NVDA, MSFT)",
+        "Demanda defensiva por ouro e posicionamento em dólar frente a moedas emergentes como o real"
+      ],
+      "volatilityAlerts": [
+        {
+          "time": "09:00",
+          "event": "Abertura dos mercados à vista e formadores de preço nos EUA",
+          "region": "EUA",
+          "impact": "Alto"
+        },
+        {
+          "time": "14:30",
+          "event": "Fechamento do mercado de câmbio brasileiro e liquidação institucional",
+          "region": "Brasil",
+          "impact": "Médio"
+        }
+      ],
+      "topIdeas": [
+        {
+          "symbol": "BTC/USD",
+          "bias": "VENDA",
+          "note": "Pressão vendedora intensa e rompimento de suportes relevantes com cautela institucional generalizada."
+        },
+        {
+          "symbol": "S&P 500",
+          "bias": "COMPRA",
+          "note": "Forte momento de alta impulsionado por big techs e alocação institucional em renda variável americana."
+        },
+        {
+          "symbol": "XAU/USD",
+          "bias": "NEUTRO",
+          "note": "Preços estabilizados com forças opostas entre a busca por proteção e a pressão de juros e dólar forte."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Ouro recupera fôlego e fecha em alta de 2,63%; entenda o que mexeu com os preços — Money Times",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQWlZjb2Rac2dIdmFYbTU0QTIyNFo0R2s2RWtkT25BUmc1VUx2NjJDOXNGeFI2Xzg0SW9ES1VLd0dndmhWWEVnQmlscm5Talk3a3hfcU9sY1NoRDA3NVlDQS1jUkJYZklmRkI3Vjl1N0xjNDZpS0FOdXF1MDRXWWxwcHU2aUc0Mm51eC1QS1NoVHhHSTZRWTZvSDJzRQ?oc=5"
+        },
+        {
+          "title": "Perspectivas de juros fazem ouro recuar com dólar forte — ES Brasil",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE41MjE0YzZ0dENwNmVvY3pmWHlqZ0hLa0RpQndlel9tTG9udGxWYlVXbTVQQ1J3bThHQThTZTQ0b1VFZlFjeVV0WGNreW55Nmw3ZXhsZVJxREVOVlRIcE94ODFYSnV0U1FiVXhncDgtYmt5UQ?oc=5"
+        },
+        {
+          "title": "Dólar, ouro e até o real entram no jogo: onde o UBS vê oportunidades para ganhar dinheiro — e se proteger — em 2027 — Seu Dinheiro",
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNaDd3dnRBeWVySFFxWTRMRjdMUXlxNVR2RWJ2SF9YczRid1lhZE9XMW13NHhrdkxuWk05UzF1dWNkTTh5MW1MUDN4Mm9rR1BmczZ5SjI5ZzFOMFBzbmJmNzNXN3NIeC1zVDkzSVBJcXk2T1ZDTEJxQV9wWkJxYlJ4TXNrNTZVdWw4ZDZSVjZ1cXZnU2p6VW5fRUhRYlFMeDh6MGN6NVdIRnNIUUdhM1A2b0JDMlpMSWM0Mkx6eGxCbmNaVmZQd2VmQlF4UUlFaDcyTHhQQkI5cFVoaFM4OFljOEIyWDRtY2hYSVhzZ2l4MHpmdw?oc=5"
+        },
+        {
+          "title": "Ouro fecha em queda em meio a quatro fatores; acompanhe a cotação do metal — Estadão",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQdWJ5eUd6Q1R4ZzBmSVRrMHdDVmhHQUx5cHRuT1lnd3p3ZUx5RlN4akoyR3dmbkZkWlFUMHRoYXlWY2gtNVlYeTh0aXFNTGpwcWk5X3RMOURXWldlUVQxR0RJRmtjVHF2QV8tb1Y2RnVpNjN2cTBSajV0T0NIRXY0ejh0eV9tNnhnSkgxaWpkc3RuV1JLdVlSUk16RW5FNGUyLXJMaE8wVlBhQXhaaHZ1RXpZT1VHMjYza0hrNUs0WlZZTEFpSGNTVXozOE1lZ9IB0wFBVV95cUxOWGJtQ0l2VC1UWERrU2cyUmNjanhVY3VlNThsY1RLZjhxMU5jZGdKMmlXR0JjbEVJVTNpWWJncHJGR3RPRW4tbFNVS0g4N04wUzRpRkNGWHh1b2ZrQnl3RE4tdVNWa3NNOGFUajJPcjFxTW0tQi05SC1qdzI1ZlFzbUZXQmMwVEZPcE94R01OZURVcjJaTkFsSUZyZHhqeEZjWndoWndxdlkySDd0ZkxWb0l6QTZuY1R4Ui02dGNoYm9LdTkzREthcTRtbkpkb0J6VDZF?oc=5"
+        },
+        {
+          "title": "Capital institucional e ETFs transformam o mercado de Bitcoin — Finsiders Brasil",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNR1c1UFVaTG1XWnJzZVpRVlVHR3NlcW1sRDlpbnZIS2RXRW4tYTFRdUcteF9keGpERnlERGhrNlNWbkZMcEJLb2tYZ2RhcU1QUzZfeTR2SGVhYTRaX3dFOXc5dDlxNEd1c056N2k1SHlORzVxcHE2Um03aWdQRGJnS2JQckRGZ1ZFeVNhcWFoanlkdUJhNTJxQ2VZX3V5YXcxV2pSSkM5MWlBNnhOZ0JjZUF1Nm14eENH?oc=5"
+        },
+        {
+          "title": "'Desta vez, realmente parece diferente': Veteranos do mercado cripto se preparam para mais perdas enquanto o bitcoin despenca — CoinDesk",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNR1FkS1g2WmxaQkctenR4dVV5UURtUlJnclp2YkExb19CdGdxdXJVaF8xZmMwbjZleU5QYU9wZE9USmNVb0lJaGlXUTczMnJhZWFCSVFDanlsN1NOUmp3dE9udHFuWlZ0V1dHZTUtbE02OXRpbktUOVBIdldrWE9PcHZVY0w0X1E0cVhWb2FwYXBtVFRkRE91QzBzSmR3ZE1vRk9wUjA5aUxFWWY0RDFTbGJJRGU4dGpnT2pGRTEtYVdjbllxMEZHeWprYmg3T1ZIMnF4UTBn?oc=5"
+        }
+      ],
+      "createdAt": "2026-12-21T19:22:55.455Z",
+      "isLiveGenerated": true
+    }
+  ],
+  "tickets": [
+    {
+      "id": "tkt-1797880609318-e9dr",
+      "clientId": "atlas-member",
+      "clientName": "Audit",
+      "clientEmail": "",
+      "category": "Dúvida Técnica",
+      "subject": "Teste audit",
+      "status": "RESPONDIDO",
+      "priority": "Normal",
+      "createdAt": "2026-12-21T19:16:49.318Z",
+      "updatedAt": "2026-12-21T19:16:49.321Z",
+      "messages": [
+        {
+          "id": "msg-1797880609318",
+          "sender": "CLIENTE",
+          "senderName": "Audit",
+          "content": "msg teste",
+          "createdAt": "2026-12-21T19:16:49.318Z"
+        },
+        {
+          "id": "msg-1797880609321-hol",
+          "sender": "CONCIERGE",
+          "senderName": "João Diretor · Concierge",
+          "content": "resposta ok",
+          "createdAt": "2026-12-21T19:16:49.321Z"
+        }
+      ]
+    },
+    {
+      "id": "tkt-welcome-01",
+      "clientId": "atlas-demo-member",
+      "clientName": "Bem-vindo ao Atlas Club",
+      "clientEmail": "suporte@atlasclub.com",
+      "category": "Ajuste de Banca",
+      "subject": "Boas-vindas e ativação da sua Trava de Risco",
+      "status": "RESPONDIDO",
+      "priority": "Normal",
+      "createdAt": "2026-12-21T17:59:24.954Z",
+      "updatedAt": "2026-12-21T18:29:24.954Z",
+      "messages": [
+        {
+          "id": "msg-w-1",
+          "sender": "CONCIERGE",
+          "senderName": "João Diretor · Concierge",
+          "content": "Seja muito bem-vindo ao Atlas Club Intelligence. Durante seus 7 dias de teste grátis, nossa mesa está à disposição aqui e no Analista Estratégico IA para ajustar sua Trava de Risco e validar suas primeiras execuções. Sempre que quiser revisar uma operação antes de clicar na corretora, basta abrir um chamado na categoria \"Validação de Ordem\".",
+          "createdAt": "2026-12-21T18:29:24.954Z"
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "whatsappCommunityUrl": "https://chat.whatsapp.com/",
+    "conciergeWhatsappUrl": "https://wa.me/5511999999999",
+    "supportEmail": "atlasfxoperacional2026@gmail.com",
+    "hotmartManageUrl": "https://consumer.hotmart.com",
+    "announcementText": "Sessão de Abertura Global: clique em \"Gerar Briefing do Dia\" em Relatórios Diários para atualizar a leitura com pesquisa em tempo real.",
+    "announcementActive": true,
+    "adminEmail": "atlasfxoperacional2026@gmail.com"
+  }
+}
